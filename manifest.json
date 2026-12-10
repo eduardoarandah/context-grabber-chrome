@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Context Grabber",
+  "version": "1.0.0",
+  "description": "Copy the selection, as text or HTML, together with the page URL.",
+  "minimum_chrome_version": "157",
+  "permissions": ["activeTab", "clipboardWrite", "contextMenus", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Context Grabber"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

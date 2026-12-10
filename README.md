@@ -1,0 +1,29 @@
+# Context Grabber
+
+A Chrome extension that copies the selection together with the page URL, ready to paste as context.
+
+Select something on a page, right-click and choose **Context Grabber**:
+
+- **Copy as text context**: copies the selected text.
+- **Copy as HTML context**: copies the HTML of the selection.
+
+The result looks like this:
+
+````
+http://localhost:8000/almacen
+```
+selected content
+```
+````
+
+## Installation
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and choose this folder.
+
+Requires Chrome 157 or later.
+
+## Limitations
+
+- In the PDF viewer, `chrome://` pages and cross-origin iframes, only text can be copied, and without line breaks.
