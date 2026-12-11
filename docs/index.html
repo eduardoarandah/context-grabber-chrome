@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Grabber for Chrome</title>
+  <meta name="description" content="Right-click a selection to copy it, as text or HTML, together with the page URL.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page site-header">
+    <span class="brand"><img src="icon.png" alt=""> Context Grabber</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/eduardoarandah/context-grabber-chrome">GitHub</a>
+  </header>
+
+  <main class="page">
+    <div class="hero">
+      <h1>Copy a selection with the page it came from</h1>
+      <p class="lead">Context Grabber is a Chrome extension that copies what you selected, as text or HTML, together with the page URL. Paste it into an AI chat, a bug report or your notes, and the source goes with it.</p>
+      <p class="actions">
+        <a class="button" href="#install">Install</a>
+        <a href="https://github.com/eduardoarandah/context-grabber-chrome">Source code</a>
+      </p>
+
+      <div class="demo">
+        <div class="pane">
+          <div class="pane-title">https://example.com/</div>
+          <div class="sample">
+            <p><mark>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</mark></p>
+            <div class="menus">
+              <div class="menu" aria-hidden="true">
+                <span>Copy</span>
+                <span>Print…</span>
+                <span class="open"><img src="icon.png" alt=""> Context Grabber</span>
+                <span>Inspect</span>
+              </div>
+              <div class="menu submenu" role="group" aria-label="Try the two copy options">
+                <button type="button" data-format="text" aria-pressed="true">Copy as text context</button>
+                <button type="button" data-format="html" aria-pressed="false">Copy as HTML context</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="pane-title">Clipboard</div>
+          <pre aria-live="polite"><span class="url">https://example.com/</span>
+<span class="fence">```</span>
+<span id="output">This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</span>
+<span class="fence">```</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>HTML when structure matters</h2>
+      <p class="prose">Plain text is enough for a paragraph. For a table, a form or a layout problem, copy the HTML and keep the tags, classes and links.</p>
+      <div class="demo">
+        <div class="pane">
+          <div class="pane-title">Selected on the page</div>
+          <div class="sample">
+            <table class="data selected">
+              <thead><tr><th>Order</th><th>Status</th><th class="num">Total</th></tr></thead>
+              <tbody>
+                <tr><td>1042</td><td>Shipped</td><td class="num">$86.00</td></tr>
+                <tr><td>1041</td><td>Pending</td><td class="num">$19.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="pane-title">Clipboard</div>
+          <pre><span class="url">https://shop.example/orders</span>
+<span class="fence">```</span>
+&lt;table class="data"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Order&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th class="num"&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1042&lt;/td&gt;&lt;td&gt;Shipped&lt;/td&gt;&lt;td class="num"&gt;$86.00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1041&lt;/td&gt;&lt;td&gt;Pending&lt;/td&gt;&lt;td class="num"&gt;$19.50&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+<span class="fence">```</span></pre>
+        </div>
+      </div>
+      <div class="notes">
+        <div><h3>Tables stay whole</h3><p>Select only a few rows and they still come inside their <code>&lt;table&gt;</code>.</p></div>
+        <div><h3>Code blocks don’t break</h3><p>If the selection already contains <code>```</code>, the surrounding fence gets longer.</p></div>
+        <div><h3>Form fields work too</h3><p>Text selected inside an input or a textarea can be copied the same way.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="prose">
+        <h2>Install</h2>
+        <ol class="steps">
+          <li>Download or clone the <a href="https://github.com/eduardoarandah/context-grabber-chrome">source code</a>.</li>
+          <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and choose the folder.</li>
+        </ol>
+        <p>Requires Chrome 157 or later. In the PDF viewer, <code>chrome://</code> pages and frames from other sites, only text can be copied, and without line breaks.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="prose">
+        <h2>Nothing leaves your browser</h2>
+        <p>The extension reads your selection only when you click one of its menu options, and writes the result to your clipboard. It has no server, no analytics and no stored data. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <a href="privacy.html">Privacy policy</a>
+    <a href="https://github.com/eduardoarandah/context-grabber-chrome/issues">Report a problem</a>
+  </footer>
+
+  <script>
+    const text = document.querySelector('.sample mark').textContent;
+    const outputs = { text, html: `<p lang="en">${text}</p>` };
+    const buttons = document.querySelectorAll('[data-format]');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        document.querySelector('#output').textContent = outputs[button.dataset.format];
+        for (const other of buttons) other.setAttribute('aria-pressed', other === button);
+      });
+    }
+  </script>
+</body>
+</html>
