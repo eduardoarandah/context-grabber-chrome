@@ -2,6 +2,8 @@
 
 A Chrome extension that copies the selection together with the page URL, ready to paste as context.
 
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/context-grabber/njfhbdeegamiblldkohplngheebhdbnp)**
+
 [Homepage](https://eduardoarandah.github.io/context-grabber-chrome/) · [Privacy policy](https://eduardoarandah.github.io/context-grabber-chrome/privacy.html)
 
 Select something on a page, right-click and choose **Context Grabber**:
@@ -19,6 +21,10 @@ selected content
 ````
 
 ## Installation
+
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/context-grabber/njfhbdeegamiblldkohplngheebhdbnp).
+
+To run it from source instead:
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
