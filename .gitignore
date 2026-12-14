@@ -6,6 +6,10 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Demo videos (hosted on GitHub, not in the repo)
+*.mp4
+*.mov
+
 # Packaged extension
 *.crx
 *.pem

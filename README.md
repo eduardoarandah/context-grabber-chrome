@@ -2,6 +2,8 @@
 
 A Chrome extension that copies the selection together with the page URL, ready to paste as context.
 
+https://github.com/user-attachments/assets/a8d76f30-67ad-4ac0-b8bb-23d9ffa159bf
+
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/context-grabber/njfhbdeegamiblldkohplngheebhdbnp)**
 
 [Homepage](https://eduardoarandah.github.io/context-grabber-chrome/) · [Privacy policy](https://eduardoarandah.github.io/context-grabber-chrome/privacy.html)

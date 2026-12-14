@@ -108,6 +108,7 @@ mark { background: var(--selection); color: inherit; }
 
 section { padding-block: 56px; border-top: 1px solid var(--line); }
 section .demo { margin-top: 28px; }
+.video { display: block; width: 100%; height: auto; margin-top: 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .prose :is(p, ul) + h2 { margin-top: 36px; }
 
 .data { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
